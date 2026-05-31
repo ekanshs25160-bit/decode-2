@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura — Next-Gen Workspace Ambient Intelligence</title>
+  <!-- Google Fonts: Cormorant Garamond for headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="header">
+    <div class="header-container">
+      <a href="#" class="logo" id="logo-link">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span class="logo-text">Aura</span>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger-bar bar-1"></span>
+        <span class="hamburger-bar bar-2"></span>
+        <span class="hamburger-bar bar-3"></span>
+      </button>
+
+      <!-- Navigation Links -->
+      <nav class="nav-links" id="nav-links-menu" role="navigation">
+        <a href="#hero" class="nav-item">Overview</a>
+        <a href="#features" class="nav-item">Features</a>
+        <a href="#dashboard" class="nav-item">Dashboard</a>
+        <a href="#about" class="nav-item">Technology</a>
+        <a href="#cta" class="nav-cta-btn">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-content">
+    
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="hero-glow-1"></div>
+      <div class="hero-glow-2"></div>
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-badge">Now in Private Beta</div>
+          <h1 class="hero-title">Cognitive Harmony for Your Workspace</h1>
+          <p class="hero-subtitle">
+            Aura tracks ambient carbon dioxide, lighting cycles, and cognitive patterns to curate the ultimate environmental sync for high-performance minds.
+          </p>
+          <div class="hero-actions">
+            <a href="#cta" class="btn btn-primary" id="hero-cta-primary">Get Started Now</a>
+            <a href="#features" class="btn btn-secondary" id="hero-cta-secondary">Explore Features</a>
+          </div>
+        </div>
+        <!-- No image visual for architectural minimal look -->
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+      <div class="section-header">
+        <span class="section-label">Ambient Control</span>
+        <h2 class="section-title">Designed for Flow State</h2>
+        <p class="section-description">Aura actively balances local atmospheric conditions, bio-adaptive light channels, and biometric feedback to minimize distractions.</p>
+      </div>
+
+      <!-- Features Cards Grid (Responsive Grid) -->
+      <div class="features-container">
+        
+        <!-- Feature 1 -->
+        <article class="feature-card" id="feature-card-air">
+          <div class="card-icon-wrapper air-glow">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Atmospheric Sync</h3>
+          <p class="card-description">
+            Continuous CO₂ and particulate analysis alerts your smart HVAC or air purification unit to purge stale air before cognitive performance drops.
+          </p>
+          <a href="#" class="card-link" aria-label="Learn more about Atmospheric Sync">
+            <span>Learn More</span>
+            <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="feature-card" id="feature-card-light">
+          <div class="card-icon-wrapper light-glow">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Circadian Lighting</h3>
+          <p class="card-description">
+            Dynamically shifts color temperature and intensity based on natural daylight patterns to suppress cortisol drops and promote smooth flow states.
+          </p>
+          <a href="#" class="card-link" aria-label="Learn more about Circadian Lighting">
+            <span>Learn More</span>
+            <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="feature-card" id="feature-card-bio">
+          <div class="card-icon-wrapper bio-glow">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Biometric Telemetry</h3>
+          <p class="card-description">
+            Integrates with wearables to identify stress levels, screen fatigue, and focus metrics, automatically adjusting your space to alleviate tension.
+          </p>
+          <a href="#" class="card-link" aria-label="Learn more about Biometric Telemetry">
+            <span>Learn More</span>
+            <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section" id="cta">
+      <div class="cta-container">
+        <h2 class="cta-title">Upgrade Your Atmosphere</h2>
+        <p class="cta-subtitle">Join the private beta and receive a custom environment telemetry sensor kit for your home or office space.</p>
+        <form class="cta-form" id="newsletter-form" onsubmit="event.preventDefault(); alert('Welcome to Aura! We\'ve received your request.');">
+          <input type="email" class="cta-input" placeholder="Enter your business email" aria-label="Email address" required>
+          <button type="submit" class="btn btn-primary cta-submit">Request Beta Access</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo" id="footer-logo-link">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          <span class="logo-text">Aura</span>
+        </a>
+        <p class="footer-tagline">Architecting cognitive comfort through ambient data intelligence.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-column">
+          <h4 class="footer-heading">Platform</h4>
+          <a href="#hero" class="footer-link">Overview</a>
+          <a href="#features" class="footer-link">Features</a>
+          <a href="#dashboard" class="footer-link">Dashboard UI</a>
+        </div>
+        <div class="footer-column">
+          <h4 class="footer-heading">Company</h4>
+          <a href="#" class="footer-link">Science</a>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">Made with ❤️ by Ekansh</p>
+    </div>
+  </footer>
+
+  <!-- Menu toggle and interaction logic -->
+  <script src="script.js"></script>
+</body>
+</html>

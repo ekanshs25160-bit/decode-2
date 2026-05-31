@@ -1,0 +1,728 @@
+/* Architectural Monochrome Style Sheet for Aura Workspace */
+
+/* -------------------------------------------------------------
+   1. DESIGN SYSTEM VARIABLES & TOKENS
+   ------------------------------------------------------------- */
+:root {
+  /* Crisp Black & White Palette */
+  --bg-deep: #ffffff;
+  --bg-darker: #ffffff;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.98);
+  --border-glass: #111111;
+  --border-hover: #000000;
+
+  /* Accent & Tone Colors */
+  --color-primary: #000000;
+  --color-secondary: #000000;
+  --color-glow-1: transparent;
+  --color-glow-2: transparent;
+  
+  --grad-accent: #000000;
+  --grad-hero: #ffffff;
+
+  /* High Contrast Text Colors */
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --text-muted: #666666;
+
+  /* Elegant Typography (Cormorant Garamond serif + Inter sans-serif) */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+
+  /* Spacing (Rem-based for fluidity) */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  /* Animation Easing (Instant or Quick/Minimal) */
+  --transition-smooth: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.15s ease-in-out;
+}
+
+/* -------------------------------------------------------------
+   2. BASE & RESET STYLES
+   ------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  line-height: 1.8; /* Higher line height for elegant editorial feel */
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 400; /* Editorial serifs look best at lighter/medium weights */
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+/* -------------------------------------------------------------
+   3. HEADER & RESPONSIVE NAVIGATION
+   ------------------------------------------------------------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: var(--bg-glass);
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  height: 70px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  min-height: 44px;
+}
+
+.logo-icon {
+  width: 20px;
+  height: 20px;
+  stroke: var(--text-primary);
+}
+
+/* Mobile Hamburger Icon Container (Sharp lines) */
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 44px;
+  height: 44px;
+  padding: 14px 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.hamburger-bar {
+  display: block;
+  width: 24px;
+  height: 1px; /* Hairline width */
+  background-color: var(--text-primary);
+  transition: var(--transition-smooth);
+}
+
+/* Hamburger animations when Active */
+.menu-toggle.active .bar-1 {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active .bar-2 {
+  opacity: 0;
+}
+
+.menu-toggle.active .bar-3 {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Navigation Menu (Sharp borders, flat white drawer) */
+.nav-links {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 85%;
+  max-width: 320px;
+  height: 100vh;
+  background-color: var(--bg-darker);
+  border-left: 1px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem 1.5rem;
+  transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1050;
+  box-shadow: none; /* Removed all shadows for pure flat look */
+}
+
+.nav-links.active {
+  right: 0;
+}
+
+.nav-item {
+  font-size: 1.2rem;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  color: var(--text-muted);
+  padding: 0.8rem 1.5rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.nav-item:hover, .nav-item.active {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.nav-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 2rem;
+  border-radius: 0px; /* Sharp corners */
+  border: 1px solid var(--border-glass);
+  background: var(--text-primary);
+  color: var(--bg-deep);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+}
+
+.nav-cta-btn:hover {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+}
+
+/* -------------------------------------------------------------
+   4. HERO SECTION
+   ------------------------------------------------------------- */
+.hero-section {
+  position: relative;
+  padding: 9rem 1.5rem 6rem;
+  background: var(--bg-deep);
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Ambient glow containers removed/hidden */
+.hero-glow-1, .hero-glow-2 {
+  display: none !important;
+}
+
+.hero-container {
+  max-width: 800px; /* Reduced width for clean centered readability */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 0px; /* Sharp border */
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Fluid Typography heading */
+.hero-title {
+  font-size: clamp(2rem, 5vw + 1rem, 4rem);
+  color: var(--text-primary);
+  font-weight: 300; /* Lighter font weight for elegant editorial serif */
+  max-width: 720px;
+  line-height: 1.1;
+}
+
+.hero-subtitle {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 580px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* Buttons System (Sharp, inverted contrast, no shadows) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.8rem 2.2rem;
+  border-radius: 0px; /* Pure sharp borders */
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: var(--transition-smooth);
+  width: 100%;
+  box-shadow: none !important;
+}
+
+.btn-primary {
+  background: var(--text-primary);
+  color: var(--bg-deep);
+  border: 1px solid var(--text-primary);
+}
+
+.btn-primary:hover {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+  transform: none; /* Removed vertical pop-up for quiet minimalism */
+}
+
+.btn-secondary {
+  background: var(--bg-deep);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--text-primary);
+  color: var(--bg-deep);
+  border-color: var(--text-primary);
+  transform: none;
+}
+
+/* Hero Visual Mockup container is hidden in HTML */
+.hero-visual {
+  display: none !important;
+}
+
+/* -------------------------------------------------------------
+   5. FEATURES SECTION
+   ------------------------------------------------------------- */
+.features-section {
+  padding: 6rem 1.5rem;
+  border-top: 1px solid var(--border-glass);
+  background-color: var(--bg-deep);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.section-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 3.5vw + 0.8rem, 2.8rem);
+  font-weight: 300;
+  color: var(--text-primary);
+}
+
+.section-description {
+  color: var(--text-secondary);
+  font-weight: 300;
+  font-size: 1rem;
+}
+
+/* Features Container: Mobile layout stacks everything vertically */
+.features-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 0px; /* Sharp borders */
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  transition: var(--transition-smooth);
+}
+
+.feature-card:hover {
+  background-color: #fafafa;
+  border-color: var(--text-primary);
+  transform: none; /* Flat hover */
+  box-shadow: none !important;
+}
+
+.card-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 0px; /* Sharp borders */
+  border: 1px solid var(--border-glass);
+  margin-bottom: 0.4rem;
+}
+
+.card-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Glow schemes removed for Black & White simplicity */
+.air-glow, .light-glow, .bio-glow {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.card-description {
+  color: var(--text-secondary);
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* Inline card interactive arrow link */
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-top: auto;
+  padding: 0.5rem 0;
+  min-height: 44px;
+}
+
+.link-arrow {
+  width: 14px;
+  height: 14px;
+  stroke: var(--text-primary);
+  transition: transform 0.2s ease;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.card-link:hover .link-arrow {
+  transform: translateX(4px);
+}
+
+/* -------------------------------------------------------------
+   6. CALL TO ACTION SECTION
+   ------------------------------------------------------------- */
+.cta-section {
+  padding: 7rem 1.5rem;
+  border-top: 1px solid var(--border-glass);
+  background: var(--bg-deep);
+}
+
+.cta-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 0px; /* Sharp borders */
+  padding: 4rem 2rem;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.cta-title {
+  font-size: clamp(1.6rem, 3vw + 0.8rem, 2.4rem);
+  font-weight: 300;
+  color: var(--text-primary);
+}
+
+.cta-subtitle {
+  color: var(--text-secondary);
+  font-weight: 300;
+  font-size: 1rem;
+  max-width: 500px;
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.cta-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 500px;
+}
+
+.cta-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0px; /* Sharp borders */
+  background: transparent;
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.9rem;
+  transition: var(--transition-fast);
+}
+
+.cta-input:focus {
+  outline: none;
+  border-color: var(--text-primary);
+  background: #fafafa;
+  box-shadow: none;
+}
+
+.cta-submit {
+  width: 100%;
+  cursor: pointer;
+  border: 1px solid var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* -------------------------------------------------------------
+   7. FOOTER
+   ------------------------------------------------------------- */
+.footer {
+  background-color: var(--bg-deep);
+  border-top: 1px solid var(--border-glass);
+  padding: 4rem 1.5rem 2rem;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.footer-tagline {
+  color: var(--text-muted);
+  font-weight: 300;
+  font-size: 0.85rem;
+  max-width: 300px;
+}
+
+.footer-links-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 120px;
+}
+
+.footer-heading {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.footer-link {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  padding: 0.3rem 0;
+}
+
+.footer-link:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-glass);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.copyright {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+/* -------------------------------------------------------------
+   8. MEDIA QUERIES (Progressive Expansion for Tablet/Desktop)
+   ------------------------------------------------------------- */
+@media (min-width: 768px) {
+
+  /* Clean Centered Architectural Hero Layout */
+  .hero-section {
+    padding: 12rem 2rem 8rem;
+    text-align: center;
+  }
+
+  .hero-container {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-content {
+    flex: none;
+    align-items: center;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    width: auto;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .btn {
+    width: auto;
+  }
+
+  /* Transition Stacked feature blocks to multi-column Grid */
+  .features-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; /* Wider gaps for architectural spacing */
+  }
+
+  /* Desktop Header & Nav */
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-links {
+    position: static;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    background-color: transparent;
+    width: auto;
+    max-width: none;
+    height: auto;
+    padding: 0;
+    border-left: none;
+    box-shadow: none;
+    gap: 2rem;
+  }
+
+  .nav-item {
+    font-size: 1rem;
+    padding: 0;
+    min-height: auto;
+  }
+
+  .nav-cta-btn {
+    min-height: auto;
+    padding: 0.5rem 1.8rem;
+    font-size: 0.9rem;
+  }
+
+  /* Form layouts */
+  .cta-form {
+    flex-direction: row;
+    gap: 0px; /* Inline borders merge for clean form stripe */
+  }
+
+  .cta-input {
+    border-right: none; /* Merges borders */
+  }
+
+  .cta-submit {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  /* Footer Adjustment */
+  .footer-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
